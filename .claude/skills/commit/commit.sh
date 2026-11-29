@@ -10,13 +10,13 @@ check() {
   fi
 }
 
-# Stage everything and scan it for secrets; exit 1 if betterleaks is missing or finds one.
+# Stage everything (unless "staged") and scan it for secrets; exit 1 if betterleaks is missing or finds one.
 scan() {
   if ! command -v betterleaks >/dev/null; then
     echo "betterleaks is not installed"
     exit 1
   fi
-  git add -A
+  [[ "${1:-}" == staged ]] || git add -A
   betterleaks git --pre-commit --staged --no-banner
 }
 
@@ -45,19 +45,19 @@ commit() {
   else
     git commit -q -m "$1"
   fi
-  git stash pop -q
+  if git stash list -1 | grep -q commit-rest; then git stash pop -q; fi
   git log -1 --format='%h %s'
 }
 
 # Bring back the stashed rest without committing.
 stop() {
-  git stash pop -q
+  if git stash list -1 | grep -q commit-rest; then git stash pop -q; fi
 }
 
 case "${1:-}" in
   check | scan | diff | stage | commit | stop) "$@" ;;
   *)
-    echo "usage: commit.sh check | scan | diff [path]... | stage <path|file.patch>... | commit <subject> [body] | stop" >&2
+    echo "usage: commit.sh check | scan [staged] | diff [path]... | stage <path|file.patch>... | commit <subject> [body] | stop" >&2
     exit 1
     ;;
 esac

@@ -1,14 +1,15 @@
 ---
 name: commit
 description: Commit the working tree, grouping unrelated changes and committing them one group at a time so the user can test each. Use whenever the user wants to commit, "make a commit", "commit my changes", or "commit this". If there is nothing to commit, say so and stop.
+argument-hint: "[staged]"
 ---
 
 # Commit
 
-Commit the working tree, one group of related changes at a time.
+Commit the working tree, one group of related changes at a time. With `/commit staged`, commit only what is staged, as one commit: pass `staged` to `commit.sh scan`, and skip steps 3 and 4a.
 
 ```
-commit
+commit [staged]
 
 1. check     for changes            none → say so, stop
 2. scan      for secrets            found or no betterleaks → stop
