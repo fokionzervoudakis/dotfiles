@@ -2,9 +2,15 @@
 # Helpers for the commit skill. Usage: commit.sh <step> [args]
 set -euo pipefail
 
-# Exit 1 with a message if there is nothing to commit.
+# Exit 1 with a message if there is nothing to commit, or with "staged", nothing staged.
 check() {
-  if [[ -z "$(git status --porcelain)" ]]; then
+  local changes
+  if [[ "${1:-}" == staged ]]; then
+    changes=$(git diff --cached --name-only)
+  else
+    changes=$(git status --porcelain)
+  fi
+  if [[ -z "$changes" ]]; then
     echo "nothing to commit"
     exit 1
   fi
@@ -57,7 +63,7 @@ stop() {
 case "${1:-}" in
   check | scan | diff | stage | commit | stop) "$@" ;;
   *)
-    echo "usage: commit.sh check | scan [staged] | diff [path]... | stage <path|file.patch>... | commit <subject> [body] | stop" >&2
+    echo "usage: commit.sh check [staged] | scan [staged] | diff [path]... | stage <path|file.patch>... | commit <subject> [body] | stop" >&2
     exit 1
     ;;
 esac

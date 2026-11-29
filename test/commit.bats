@@ -21,6 +21,13 @@ setup() {
     same "$output" "nothing to commit"
 }
 
+@test "commit.sh check staged fails when nothing is staged" {
+    echo a2 >>a
+    run "$script" check staged
+    [ "$status" -eq 1 ]
+    same "$output" "nothing to commit"
+}
+
 # Two groups: the first takes the top hunk of a plus all of b, the second takes
 # the bottom hunk of a plus a new file; nothing should be left over or stashed
 @test "commit.sh commits two groups, one file split between them" {
