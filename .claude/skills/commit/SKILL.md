@@ -6,7 +6,7 @@ argument-hint: "[staged]"
 
 # Commit
 
-Commit the working tree, one group of related changes at a time. With `/commit staged`, commit only what is staged, as one commit: pass `staged` to `commit.sh check` and `commit.sh scan`, and skip steps 3 and 4a.
+Commit the working tree, one group of related changes at a time. With `/commit staged`, commit only what is staged, as one commit: pass `staged` to `commit.sh check` and `commit.sh scan`, read `commit.sh diff staged` to write the message, and skip steps 3 and 4a.
 
 ```
 commit [staged]

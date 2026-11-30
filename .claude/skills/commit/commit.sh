@@ -26,9 +26,14 @@ scan() {
   betterleaks git --pre-commit --staged --no-banner
 }
 
-# Show all uncommitted changes, staged or not, optionally for the given paths only.
+# Show all uncommitted changes, staged or not, optionally for the given paths only;
+# with "staged", only the staged changes.
 diff() {
-  git diff HEAD -- "$@"
+  if [[ "${1:-}" == staged ]]; then
+    git diff --cached
+  else
+    git diff HEAD -- "$@"
+  fi
 }
 
 # Stage only the given files and .patch files, and stash everything else.
@@ -63,7 +68,7 @@ stop() {
 case "${1:-}" in
   check | scan | diff | stage | commit | stop) "$@" ;;
   *)
-    echo "usage: commit.sh check [staged] | scan [staged] | diff [path]... | stage <path|file.patch>... | commit <subject> [body] | stop" >&2
+    echo "usage: commit.sh check [staged] | scan [staged] | diff [staged | path...] | stage <path|file.patch>... | commit <subject> [body] | stop" >&2
     exit 1
     ;;
 esac
