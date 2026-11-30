@@ -6,7 +6,7 @@ argument-hint: "[staged]"
 
 # Commit
 
-Commit the working tree, one group of related changes at a time. With `/commit staged`, commit only what is staged, as one commit: pass `staged` to `commit.sh check` and `commit.sh scan`, read `commit.sh diff staged` to write the message, and skip steps 3 and 4a.
+Commit the working tree, one group of related changes at a time, or with `/commit staged`, only what is staged, as one commit.
 
 ```
 commit [staged]
@@ -24,14 +24,14 @@ commit [staged]
 
 `commit.sh` is in this skill's directory.
 
-1. `commit.sh check`. If it fails, say there is nothing to commit and stop.
+1. `commit.sh check [staged]`. If it fails, say there is nothing to commit and stop.
 
-2. `commit.sh scan`. If it fails, show its output and stop.
+2. `commit.sh scan [staged]`. If it fails, show its output and stop.
 
-3. Read `commit.sh diff`. Group the changes by intent: changes go in separate groups only if one could be reverted without the others. A file can be split between groups. List the groups, one line each: the proposed message and its files.
+3. Read `commit.sh diff`. Group the changes by intent: changes go in separate groups only if one could be reverted without the others. A file can be split between groups. List the groups, one line each: the proposed message and its files. With staged: read `commit.sh diff staged`, and make it one group.
 
 4. For each group:
-   a. `commit.sh stage <path>...` with this group's files. For a file split between groups, write this group's hunks of `commit.sh diff <path>` to a `.patch` file in the scratchpad and pass that instead of the path.
+   a. Skip with staged. `commit.sh stage <path>...` with this group's files. For a file split between groups, write this group's hunks of `commit.sh diff <path>` to a `.patch` file in the scratchpad and pass that instead of the path.
    b. Ask with AskUserQuestion, naming the group in one line, with two options: "Commit" and "Stop". On Stop, `commit.sh stop` and stop.
    c. `commit.sh commit "<subject>" ["<body>"]`, and show the hash and subject it prints.
 
