@@ -18,6 +18,7 @@ require 'custom.plugins.markdown'
 require 'custom.plugins.todo-comments'
 
 require 'custom.plugins.jdtls'
+require 'custom.plugins.code-tree'
 
 require 'custom.plugins.orgmode'
 
