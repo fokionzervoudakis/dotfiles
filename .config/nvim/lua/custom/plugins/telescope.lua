@@ -59,6 +59,13 @@ require('telescope').setup {
         '!**/.git/*',
       },
     },
+    -- Tab marks files here as in the other pickers, instead of staging the file under the cursor
+    git_status = {
+      mappings = {
+        i = { ['<Tab>'] = actions.toggle_selection + actions.move_selection_worse },
+        n = { ['<Tab>'] = actions.toggle_selection + actions.move_selection_worse },
+      },
+    },
   },
   -- Preserved from Kickstart's own setup call, which this one replaces.
   extensions = {
