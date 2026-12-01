@@ -4,6 +4,7 @@ Logged by /propose so it doesn't repeat itself, newest first. Entries start as p
 
 Columns: date | scope (if logged) | status | title - description | Reason: why it was rejected (if confirmed) | lessons
 
+- 2026-12-01 | medium | rejected | Format Claude's edits the way Neovim would - add a PostToolUse hook on `Edit|Write` in the tracked .claude/settings.json that runs the edited file through the conform setup in conform.lua (stylua, shfmt, goimports, prettier, jq and the rest), so code Claude writes in any repo comes out formatted without ever being saved in Neovim. | Reason: lint in every repo already catches formatting | Lessons: none
 - 2026-12-01 | low | rejected | `shift+enter` for newlines in Claude inside tmux - add `set -s extended-keys on` and `set -as terminal-features 'xterm*:extkeys'` to .tmux.conf, the two lines Claude Code's own terminal setup names for tmux, so `shift+enter` adds a line to a Claude prompt instead of reaching it as a plain `Enter` that sends it. | Reason: `option+enter` and `ctrl+j` already add a newline | Lessons: none
 
 - 2026-11-29 | low | rejected | Open Ghostty straight into tmux - set `command` in .config/ghostty/config to `tmux new-session -A -s main`, so every Ghostty window attaches the running tmux session (or starts it) instead of opening a bare shell where tmux has to be started or reattached by hand. | Reason: typing `tm` is easy enough, and starting tmux automatically adds a hidden layer that, if tmux fails to start, leaves new Ghostty windows without a shell | Lessons: none
