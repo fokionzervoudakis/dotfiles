@@ -4,6 +4,8 @@ Logged by /propose so it doesn't repeat itself, newest first. Entries start as p
 
 Columns: date | scope (if logged) | status | title - description | Reason: why it was rejected (if confirmed) | lessons
 
+- 2026-12-01 | low | rejected | `shift+enter` for newlines in Claude inside tmux - add `set -s extended-keys on` and `set -as terminal-features 'xterm*:extkeys'` to .tmux.conf, the two lines Claude Code's own terminal setup names for tmux, so `shift+enter` adds a line to a Claude prompt instead of reaching it as a plain `Enter` that sends it. | Reason: `option+enter` and `ctrl+j` already add a newline | Lessons: none
+
 - 2026-11-29 | low | rejected | Open Ghostty straight into tmux - set `command` in .config/ghostty/config to `tmux new-session -A -s main`, so every Ghostty window attaches the running tmux session (or starts it) instead of opening a bare shell where tmux has to be started or reattached by hand. | Reason: typing `tm` is easy enough, and starting tmux automatically adds a hidden layer that, if tmux fails to start, leaves new Ghostty windows without a shell | Lessons: none
 
 - 2026-11-27 | low | built | Histogram diffs everywhere - set `diff.algorithm = histogram` in .gitconfig, so every `git diff` (lazygit's delta panel, `g d`, the diffs Claude reads for commits and reviews) lines changes up on the real edits instead of on stray braces and blank lines that myers matches. | Lessons: none
