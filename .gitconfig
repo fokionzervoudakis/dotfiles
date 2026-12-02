@@ -32,3 +32,5 @@
 [diff]
     # match changes on rare lines first, so braces and blank lines do not split hunks
     algorithm = histogram
+    colorMoved = dimmed-zebra
+    colorMovedWS = allow-indentation-change
