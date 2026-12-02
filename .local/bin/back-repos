@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Write a git bundle of every repo in <src-dir> to <dest-dir>/<name>.bundle.
+# Rerun to refresh: each bundle is overwritten.
+# Usage: back-repos <src-dir> <dest-dir>
+set -u
+
+[ $# -eq 2 ] || { echo "usage: $(basename "$0") <src-dir> <dest-dir>" >&2; exit 2; }
+src=$1 dest=$2
+# Refuse a missing dest so an unmounted stick doesn't fill the local disk.
+[ -d "$dest" ] || { echo "error: $dest does not exist (stick not mounted?)" >&2; exit 1; }
+# Make dest absolute: git -C runs inside each repo, where a relative path would point elsewhere.
+dest=$(cd "$dest" && pwd)
+
+failed=()
+for r in "$src"/*/; do
+  [ -e "$r/.git" ] || continue
+  n=$(basename "$r")
+  echo "bundle $n"
+  git -C "$r" bundle create "$dest/$n.bundle" --all || failed+=("$n")
+done
+
+[ ${#failed[@]} -eq 0 ] || { echo "failed: ${failed[*]}" >&2; exit 1; }
