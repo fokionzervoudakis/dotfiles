@@ -104,4 +104,4 @@ lint:
     @git ls-files '*.sh' '*.bash' '*.bats' '*hooks/*' | xargs shellcheck # every tracked shell script
     @printf '%s\n' .zshrc .zprofile .config/tmux/* | xargs -n1 zsh -n
     @~/.local/share/nvim/mason/bin/stylua --check .config/nvim # Mason's copy; stylua is not on PATH
-    @~/.local/share/nvim/mason/bin/stylua --check --config-path .config/nvim/stylua.toml scripts
+    @~/.local/share/nvim/mason/bin/stylua --check scripts
