@@ -49,8 +49,9 @@ stage() {
   git stash push -q --keep-index --include-untracked -m commit-rest
 }
 
-# Copy the stashed files back and drop the stash; unlike stash pop, this can't conflict.
-restore() {
+# Bring back the stashed rest: copy the files back and drop the stash; unlike
+# stash pop, this can't conflict.
+stop() {
   git stash list -1 | grep -q commit-rest || return 0
   git restore --source='stash@{0}' --worktree -- :/
   if git rev-parse -q --verify 'stash@{0}^3' >/dev/null; then
@@ -63,17 +64,12 @@ restore() {
 # stashed rest, even if the commit fails.
 commit() {
   if [[ $# -ge 2 ]]; then
-    git commit -q -m "$1" -m "$2" || { restore; exit 1; }
+    git commit -q -m "$1" -m "$2" || { stop; exit 1; }
   else
-    git commit -q -m "$1" || { restore; exit 1; }
+    git commit -q -m "$1" || { stop; exit 1; }
   fi
-  restore
+  stop
   git log -1 --format='%h %s'
-}
-
-# Bring back the stashed rest without committing.
-stop() {
-  restore
 }
 
 case "${1:-}" in
