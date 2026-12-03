@@ -63,6 +63,22 @@ setup() {
     same "$(git stash list)" ""
 }
 
+@test "commit.sh brings back the rest when the commit fails" {
+    mkdir ../hooks
+    printf '#!/bin/sh\nexit 1\n' >../hooks/pre-commit
+    chmod +x ../hooks/pre-commit
+    git config core.hooksPath ../hooks
+    echo b2 >>b
+    echo a2 >>a
+    "$script" stage b
+
+    run "$script" commit "first"
+    [ "$status" -eq 1 ]
+    same "$(git log --format=%s)" "init"
+    same "$(git status --porcelain | paste -sd ' ' -)" " M a M  b"
+    same "$(git stash list)" ""
+}
+
 @test "commit.sh stop brings back the rest without committing" {
     echo b2 >>b
     echo a2 >>a

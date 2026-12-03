@@ -59,12 +59,13 @@ restore() {
   git stash drop -q
 }
 
-# Commit the staged group with a subject and optional body, then bring back the stashed rest.
+# Commit the staged group with a subject and optional body, then bring back the
+# stashed rest, even if the commit fails.
 commit() {
   if [[ $# -ge 2 ]]; then
-    git commit -q -m "$1" -m "$2"
+    git commit -q -m "$1" -m "$2" || { restore; exit 1; }
   else
-    git commit -q -m "$1"
+    git commit -q -m "$1" || { restore; exit 1; }
   fi
   restore
   git log -1 --format='%h %s'
