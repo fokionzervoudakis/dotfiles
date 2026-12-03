@@ -38,6 +38,20 @@ setup() {
     same "$output" "a commit-rest stash is left from an earlier run: pop or drop it first"
 }
 
+# A fake betterleaks that always finds a secret
+@test "commit.sh scan puts back what was staged when it finds a secret" {
+    mkdir ../bin
+    printf '#!/bin/sh\nexit 1\n' >../bin/betterleaks
+    chmod +x ../bin/betterleaks
+    echo b2 >>b
+    git add b
+    echo a2 >>a
+
+    PATH="$PWD/../bin:$PATH" run "$script" scan
+    [ "$status" -eq 1 ]
+    same "$(git status --porcelain | paste -sd ' ' -)" " M a M  b"
+}
+
 # Two groups: the first takes the top hunk of a plus all of b, the second takes
 # the bottom hunk of a plus a new file; nothing should be left over or stashed
 @test "commit.sh commits two groups, one file split between them" {

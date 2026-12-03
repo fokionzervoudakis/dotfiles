@@ -21,14 +21,17 @@ check() {
   fi
 }
 
-# Stage everything (unless "staged") and scan it for secrets; exit 1 if betterleaks is missing or finds one.
+# Stage everything (unless "staged") and scan it for secrets; exit 1 if betterleaks is missing or finds one,
+# putting back what was staged before.
 scan() {
+  local index
   if ! command -v betterleaks >/dev/null; then
     echo "betterleaks is not installed"
     exit 1
   fi
+  index=$(git write-tree)
   [[ "${1:-}" == staged ]] || git add -A
-  betterleaks git --pre-commit --staged --no-banner
+  betterleaks git --pre-commit --staged --no-banner || { git read-tree "$index"; exit 1; }
 }
 
 # Show all uncommitted changes, staged or not, optionally for the given paths only;
