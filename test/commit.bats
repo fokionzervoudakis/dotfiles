@@ -28,6 +28,16 @@ setup() {
     same "$output" "nothing to commit"
 }
 
+# stop would copy a leftover stash over the current work
+@test "commit.sh check fails when a commit-rest stash is left over" {
+    echo a2 >>a
+    git stash push -q -m commit-rest
+    echo b2 >>b
+    run "$script" check
+    [ "$status" -eq 1 ]
+    same "$output" "a commit-rest stash is left from an earlier run: pop or drop it first"
+}
+
 # Two groups: the first takes the top hunk of a plus all of b, the second takes
 # the bottom hunk of a plus a new file; nothing should be left over or stashed
 @test "commit.sh commits two groups, one file split between them" {

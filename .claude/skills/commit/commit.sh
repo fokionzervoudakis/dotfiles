@@ -2,9 +2,14 @@
 # Helpers for the commit skill. Usage: commit.sh <step> [args]
 set -euo pipefail
 
-# Exit 1 with a message if there is nothing to commit, or with "staged", nothing staged.
+# Exit 1 with a message if a commit-rest stash is left from an earlier run, or if
+# there is nothing to commit, or with "staged", nothing staged.
 check() {
   local changes
+  if git stash list | grep -q commit-rest; then
+    echo "a commit-rest stash is left from an earlier run: pop or drop it first"
+    exit 1
+  fi
   if [[ "${1:-}" == staged ]]; then
     changes=$(git diff --cached --name-only)
   else
