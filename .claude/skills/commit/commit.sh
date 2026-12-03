@@ -49,6 +49,16 @@ stage() {
   git stash push -q --keep-index --include-untracked -m commit-rest
 }
 
+# Copy the stashed files back and drop the stash; unlike stash pop, this can't conflict.
+restore() {
+  git stash list -1 | grep -q commit-rest || return 0
+  git restore --source='stash@{0}' --worktree -- :/
+  if git rev-parse -q --verify 'stash@{0}^3' >/dev/null; then
+    git archive 'stash@{0}^3' | tar -x -C "$(git rev-parse --show-toplevel)"
+  fi
+  git stash drop -q
+}
+
 # Commit the staged group with a subject and optional body, then bring back the stashed rest.
 commit() {
   if [[ $# -ge 2 ]]; then
@@ -56,13 +66,13 @@ commit() {
   else
     git commit -q -m "$1"
   fi
-  if git stash list -1 | grep -q commit-rest; then git stash pop -q; fi
+  restore
   git log -1 --format='%h %s'
 }
 
 # Bring back the stashed rest without committing.
 stop() {
-  if git stash list -1 | grep -q commit-rest; then git stash pop -q; fi
+  restore
 }
 
 case "${1:-}" in

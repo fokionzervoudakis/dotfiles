@@ -48,6 +48,21 @@ setup() {
     same "$(git stash list)" ""
 }
 
+# Adjacent lines: stash pop would conflict here
+@test "commit.sh commits part of a file changed on adjacent lines" {
+    sed -i.bak 's/^1$/1x/' a && rm a.bak
+    "$script" diff a >../top.patch
+    sed -i.bak 's/^2$/2x/' a && rm a.bak
+
+    "$script" stage ../top.patch
+    "$script" commit "first"
+
+    same "$(git show HEAD:a | head -2 | paste -sd ' ' -)" "1x 2"
+    same "$(head -2 a | paste -sd ' ' -)" "1x 2x"
+    same "$(git status --porcelain)" " M a"
+    same "$(git stash list)" ""
+}
+
 @test "commit.sh stop brings back the rest without committing" {
     echo b2 >>b
     echo a2 >>a
