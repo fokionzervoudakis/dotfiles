@@ -25,6 +25,12 @@ setup() {
     same "$output" "not inside a git repo"
 }
 
+@test "spawn.sh check passes inside tmux and a git repo" {
+    TMUX=x run "$script" check
+    [ "$status" -eq 0 ]
+    same "$output" ""
+}
+
 @test "spawn.sh start opens a window with the name and prompt" {
     run "$script" start fix-bar /tmp/prompt.md
     same "$output" "fix-bar"
