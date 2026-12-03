@@ -27,3 +27,9 @@ setup() {
     [ "$status" -eq 1 ]
     same "$output" "error: nope does not exist (stick not mounted?)"
 }
+
+@test "back-repos refuses a source with no repos" {
+    run "$script" nope dest
+    [ "$status" -eq 1 ]
+    same "$output" "error: no repos in nope"
+}

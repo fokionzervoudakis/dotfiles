@@ -11,12 +11,14 @@ src=$1 dest=$2
 # Make dest absolute: git -C runs inside each repo, where a relative path would point elsewhere.
 dest=$(cd "$dest" && pwd)
 
-failed=()
+failed=() found=0
 for r in "$src"/*/; do
   [ -e "$r/.git" ] || continue
+  found=$((found + 1))
   n=$(basename "$r")
   echo "bundle $n"
   git -C "$r" bundle create "$dest/$n.bundle" --all || failed+=("$n")
 done
 
+[ "$found" -gt 0 ] || { echo "error: no repos in $src" >&2; exit 1; }
 [ ${#failed[@]} -eq 0 ] || { echo "failed: ${failed[*]}" >&2; exit 1; }
