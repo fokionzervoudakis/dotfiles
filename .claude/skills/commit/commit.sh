@@ -6,7 +6,7 @@ set -euo pipefail
 # there is nothing to commit, or with "staged", nothing staged.
 check() {
   local changes
-  if git stash list | grep -q commit-rest; then
+  if grep -q commit-rest <<<"$(git stash list)"; then
     echo "a commit-rest stash is left from an earlier run: pop or drop it first"
     exit 1
   fi
@@ -60,7 +60,7 @@ stage() {
 # Bring back the stashed rest: copy the files back and drop the stash; unlike
 # stash pop, this can't conflict.
 stop() {
-  git stash list -1 | grep -q commit-rest || return 0
+  grep -q commit-rest <<<"$(git stash list -1)" || return 0
   git restore --source='stash@{0}' --worktree -- :/
   if git rev-parse -q --verify 'stash@{0}^3' >/dev/null; then
     git archive 'stash@{0}^3' | tar -x -C "$(git rev-parse --show-toplevel)"
