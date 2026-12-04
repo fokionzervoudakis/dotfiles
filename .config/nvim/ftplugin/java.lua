@@ -10,3 +10,5 @@ local config = {
   root_dir = root_dir,
 }
 require('jdtls').start_or_attach(config)
+
+vim.keymap.set('n', '<leader>i', function() require('jdtls').organize_imports() end, { buffer = true, desc = 'Organize imports' })
