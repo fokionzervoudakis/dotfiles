@@ -32,7 +32,7 @@ commit [staged]
 
 4. For each group:
    a. Skip with staged. `commit.sh stage <path>...` with this group's files. For a file split between groups, write this group's hunks of `commit.sh diff <path>` to a `.patch` file in the scratchpad and pass that instead of the path.
-   b. Ask with AskUserQuestion, naming the group in one line, with two options: "Commit" and "Stop". On Stop, `commit.sh stop` and stop.
+   b. Ask with AskUserQuestion, naming the current branch and the group in one line (`<branch>: <subject>`), with two options: "Commit" and "Stop". On Stop, `commit.sh stop` and stop.
    c. `commit.sh commit "<subject>" ["<body>"]`, and show the hash and subject it prints. If it fails, show its output and stop.
 
 **Message**
