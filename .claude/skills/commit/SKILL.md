@@ -1,23 +1,21 @@
 ---
 name: commit
-description: Commit the working tree, grouping unrelated changes and committing them one group at a time so the user can test each. Use whenever the user wants to commit, "make a commit", "commit my changes", or "commit this". If there is nothing to commit, say so and stop.
+description: Commit the working tree, grouping unrelated changes and committing them one group at a time, then testing each new commit. Use whenever the user wants to commit, "make a commit", "commit my changes", or "commit this". If there is nothing to commit, say so and stop.
 argument-hint: "[staged]"
 ---
 
 # Commit
 
-Commit the working tree, one group of related changes at a time, or with `/commit staged`, only what is staged, as one commit.
+Commit the working tree as one commit per group of related changes, then test each new commit. With `/commit staged`, commit only what is staged, as one commit.
 
 ```
 commit [staged]
 
 1. check     for changes            none → say so, stop
 2. scan      for secrets            found or no betterleaks → stop
-3. group     the changes            list them
-4. per group:
-   a. stage     this group, stash the rest
-   b. ask       for a test          stop → bring the rest back
-   c. commit    the group, bring the rest back
+3. group     the changes            show the groups
+4. commit    each group             stage, then commit
+5. test      each new commit        a commit fails → stop there
 ```
 
 **Steps**
@@ -28,12 +26,18 @@ commit [staged]
 
 2. `commit.sh scan [staged]`. If it fails, show its output and stop.
 
-3. Read `commit.sh diff`. Group the changes by intent: changes go in separate groups only if one could be reverted without the others. A file can be split between groups. List the groups, one line each: the proposed message and its files. With staged: read `commit.sh diff staged`, and make it one group.
+3. Group the changes:
+   a. Read `commit.sh diff`; with staged, `commit.sh diff staged`.
+   b. Group them by intent: changes go in separate groups only if one could be reverted without the others.
+   c. A file can be split between groups.
+   d. With staged, make it one group.
+   e. Show the groups, one line each: the message and its files.
 
 4. For each group:
-   a. Skip with staged. `commit.sh stage <path>...` with this group's files. For a file split between groups, write this group's hunks of `commit.sh diff <path>` to a `.patch` file in the scratchpad and pass that instead of the path.
-   b. Ask with AskUserQuestion, naming the current branch and the group in one line (`<branch>: <subject>`), with two options: "Commit" and "Stop". On Stop, `commit.sh stop` and stop.
-   c. `commit.sh commit "<subject>" ["<body>"]`, and show the hash and subject it prints. If it fails, show its output and stop.
+   a. `commit.sh stage <path>...` with this group's files (not with staged: it is already staged). For a file split between groups, write this group's hunks of `commit.sh diff <path>` to a `.patch` file in the scratchpad and pass that instead of the path.
+   b. `commit.sh commit "<subject>" ["<body>"]`, and show the hash and subject it prints. If it fails, show its output and stop.
+
+5. `commit.sh test <number of commits made>`. If it says there is no test command, ask for one and run it again with the command. If it fails, show its output.
 
 **Message**
 - Subject: imperative, lowercase, no trailing period, under ~50 characters, ASCII only.
