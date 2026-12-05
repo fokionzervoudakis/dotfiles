@@ -53,3 +53,18 @@ run_fn() {
     run run_fn .zshrc 'find() { print -l "/Volumes/A B" /Volumes/C }; fzf() { cat }; diskutil() { print diskutil "$@" }' unmount
     same "$output" $'diskutil eject /Volumes/A B\ndiskutil eject /Volumes/C'
 }
+
+# Read commands from stdin as if typed at the prompt, printing only their
+# output. zsh -c would strip comments anyway. --nozle keeps a terminal (the
+# pre-push hook has one) from swallowing the output
+interactive_zsh() {
+    PS1='' zsh -fi --nozle --nopromptsp --nopromptcr 2>/dev/null
+}
+
+@test "a comment after a pasted command is not passed to it" {
+    run interactive_zsh <<EOF
+$(grep '^setopt' .zshrc)
+echo a # b
+EOF
+    same "$output" a
+}

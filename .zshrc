@@ -12,6 +12,9 @@ setopt HIST_IGNORE_SPACE
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_REDUCE_BLANKS
 
+# a pasted `cmd # note` does not pass the note to cmd
+setopt INTERACTIVE_COMMENTS
+
 # Completions
 #
 # brew shellenv in .zprofile puts Homebrew's site-functions (brew, just, eza, gh
