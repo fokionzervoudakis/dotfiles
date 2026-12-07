@@ -78,6 +78,7 @@
       "Bash(git push -f *)",
       "Bash(git push * -f)",
       "Bash(git push * -f *)",
+      "Bash(git push *+*)",
       "Bash(git psf *)",
       "Bash(git reset --hard *)",
       "Bash(git clean -f*)",
