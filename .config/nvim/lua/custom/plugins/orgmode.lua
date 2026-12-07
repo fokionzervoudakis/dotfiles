@@ -32,5 +32,3 @@ if vim.fn.isdirectory(org_dir) == 1 then
     },
   }
 end
-
-vim.keymap.set('n', '<leader>fl', function() require('orgmode').action 'org_mappings.open_at_point' end, { desc = 'Org: Open URL at point' })
