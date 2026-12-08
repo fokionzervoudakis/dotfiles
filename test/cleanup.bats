@@ -1,0 +1,82 @@
+load helpers
+
+# Run each test with an empty $HOME holding the folders links.sh searches, and
+# fake commands on PATH
+setup() {
+    skill="$BATS_TEST_DIRNAME/../.claude/skills/cleanup"
+    t=$BATS_TEST_TMPDIR
+    mkdir -p "$t/bin" "$t/home/.config" "$t/home/.claude" "$t/home/.local"
+    HOME="$t/home"
+    PATH="$t/bin:$PATH"
+}
+
+# Write a fake command that logs its arguments, then runs the given shell code
+fake() {
+    # shellcheck disable=SC2016 # expanded by the fake, not here
+    printf '#!/bin/sh\necho "$(basename "$0") $*" >>"%s/log"\n%s\n' "$t" "$2" >"$t/bin/$1"
+    chmod +x "$t/bin/$1"
+}
+
+# Only broken links into the repo go, at the top of $HOME or deep in a folder
+@test "links.sh removes and prints only dangling links into the repo" {
+    mkdir -p "$HOME/.config/a/b" "$HOME/other" "$t/dotfiles"
+    touch "$t/dotfiles/here"
+    ln -s ../dotfiles/gone "$HOME/.zshrc"
+    ln -s ../../../dotfiles/gone "$HOME/.config/a/b/c"
+    ln -s "$t/dotfiles/here" "$HOME/.config/here"
+    ln -s /elsewhere/gone "$HOME/.config/x"
+    ln -s ../../dotfiles/gone "$HOME/other/y"
+
+    run "$skill/links.sh"
+    [ "$status" -eq 0 ]
+    same "$output" "$HOME/.zshrc
+$HOME/.config/a/b/c"
+    [ ! -L "$HOME/.zshrc" ] && [ ! -L "$HOME/.config/a/b/c" ]
+    [ -L "$HOME/.config/here" ] && [ -L "$HOME/.config/x" ] && [ -L "$HOME/other/y" ]
+}
+
+# brew lists every package but tmux and ghostty
+@test "packages.sh installs only the missing packages" {
+    fake brew "[ \"\$1\" != list ] || sed -n '/^formulae=(/,/^casks=/p' '$skill/packages.sh' | grep -oE '[a-z][a-z0-9-]+' | grep -vx -e tmux -e ghostty"
+    run "$skill/packages.sh"
+    [ "$status" -eq 0 ]
+    same "$output" "tmux
+ghostty"
+    same "$(grep install "$t/log")" "brew install tmux
+brew install --cask ghostty"
+}
+
+@test "packages.sh lists every package the justfile installs" {
+    local pkg
+    # shellcheck disable=SC2013 # one package per word
+    for pkg in $(grep -o 'brew install[^#]*' justfile | sed 's/brew install//; s/--cask//'); do
+        grep -qw -- "$pkg" "$skill/packages.sh" || { echo "missing: $pkg"; return 1; }
+    done
+}
+
+@test "tmux.sh passes with no server" {
+    fake tmux "exit 1"
+    run "$skill/tmux.sh"
+    [ "$status" -eq 0 ]
+}
+
+@test "tmux.sh fails when the server is older than .tmux.conf" {
+    touch "$HOME/.tmux.conf"
+    fake tmux "echo 1 3.5"
+    run "$skill/tmux.sh"
+    [ "$status" -eq 1 ]
+    same "$output" "the tmux server is older than .tmux.conf"
+}
+
+# The fake server reports version 3.4; tmux -V says what is installed
+# shellcheck disable=SC2016 # expanded by the fake, not here
+@test "tmux.sh fails when the server runs an older tmux" {
+    touch "$HOME/.tmux.conf"
+    fake tmux 'case $1 in display) echo 9999999999 3.4 ;; -V) echo "tmux 3.5" ;; esac'
+    run "$skill/tmux.sh"
+    [ "$status" -eq 1 ]
+    same "$output" "the tmux server runs 3.4, but tmux 3.5 is installed"
+    fake tmux 'case $1 in display) echo 9999999999 3.5 ;; -V) echo "tmux 3.5" ;; esac'
+    run "$skill/tmux.sh"
+    [ "$status" -eq 0 ]
+}
