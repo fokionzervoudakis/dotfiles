@@ -20,24 +20,24 @@ commit [staged]
 
 **Steps**
 
-`commit.sh` is in this skill's directory.
+The scripts are in this skill's directory.
 
-1. `commit.sh check [staged]`. If it fails, say there is nothing to commit and stop.
+1. `check.sh [staged]`. If it fails, say there is nothing to commit and stop.
 
-2. `commit.sh scan [staged]`. If it fails, show its output and stop.
+2. `scan.sh [staged]`. If it fails, show its output and stop.
 
 3. Group the changes:
-   a. Read `commit.sh diff`; with staged, `commit.sh diff staged`.
+   a. Read `diff.sh`; with staged, `diff.sh staged`.
    b. Group them by intent: changes go in separate groups only if one could be reverted without the others.
    c. A file can be split between groups.
    d. With staged, make it one group.
    e. Show the groups, one line each: the message and its files.
 
 4. For each group:
-   a. `commit.sh stage <path>...` with this group's files (not with staged: it is already staged). For a file split between groups, write this group's hunks of `commit.sh diff <path>` to a `.patch` file in the scratchpad and pass that instead of the path.
-   b. `commit.sh commit "<subject>" ["<body>"]`, and show the hash and subject it prints. If it fails, show its output and stop.
+   a. `stage.sh <path>...` with this group's files (not with staged: it is already staged). For a file split between groups, write this group's hunks of `diff.sh <path>` to a `.patch` file in the scratchpad and pass that instead of the path.
+   b. `commit.sh "<subject>" ["<body>"]`, and show the hash and subject it prints. If it fails, show its output and stop.
 
-5. `commit.sh test <number of commits made>`. If it says there is no test command, ask for one and run it again with the command. If it fails, show its output.
+5. `test.sh <number of commits made>`. If it says there is no test command, ask for one and run it again with the command. If it fails, show its output.
 
 **Message**
 - Subject: imperative, lowercase, no trailing period, under ~50 characters, ASCII only.
