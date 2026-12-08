@@ -1,20 +1,10 @@
 #!/usr/bin/env bash
-# Install the packages the justfile installs that this machine lacks, and print
-# each. Keep these lists in step with the justfile's brew install lines.
+# Make this machine's Homebrew packages match the repo's Brewfile: install what
+# it lists, upgrading nothing, and remove what it does not list.
 # Usage: packages.sh
 set -euo pipefail
+export HOMEBREW_NO_AUTO_UPDATE=1
 
-formulae=(
-  stow starship zoxide zsh-autosuggestions zsh-syntax-highlighting fzf fzf-tab
-  bat eza cloc tmux jq gh betterleaks shellcheck bats-core lazygit git-delta
-  neovim tree-sitter-cli ripgrep node openjdk go
-)
-casks=(ghostty font-hack-nerd-font)
-
-installed=$(brew list -1)
-for pkg in "${formulae[@]}"; do
-  grep -qx "$pkg" <<<"$installed" || { brew install "$pkg" && echo "$pkg"; }
-done
-for pkg in "${casks[@]}"; do
-  grep -qx "$pkg" <<<"$installed" || { brew install --cask "$pkg" && echo "$pkg"; }
-done
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+brew bundle install --no-upgrade
+brew bundle cleanup --force

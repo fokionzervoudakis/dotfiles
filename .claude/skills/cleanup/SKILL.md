@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: Bring this machine back in line with the dotfiles repo - restow, remove dangling links, install missing packages, and offer to remove orphaned vim.pack plugins and to restart a stale tmux server. Changes the machine, never the repo. Use when the user invokes /cleanup, says "restow" or "sync my machine", or has just pulled, added, renamed, or removed a file, plugin, or package.
+description: Bring this machine back in line with the dotfiles repo - restow, remove dangling links, make Homebrew match the Brewfile, and offer to remove orphaned vim.pack plugins and to restart a stale tmux server. Changes the machine, never the repo. Use when the user invokes /cleanup, says "restow" or "sync my machine", or has just pulled, added, renamed, or removed a file, plugin, or package.
 ---
 
 # Cleanup
@@ -12,7 +12,7 @@ cleanup
 
 1. stow      link the repo into $HOME       conflict → ask
 2. links     remove dangling links
-3. packages  install missing packages
+3. packages  match brew to the Brewfile
 4. plugins   find orphaned plugins          found → ask
 5. tmux      check the server               stale → ask
 6. ask       about the rest                 nothing → skip

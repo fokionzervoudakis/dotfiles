@@ -35,22 +35,23 @@ $HOME/.config/a/b/c"
     [ -L "$HOME/.config/here" ] && [ -L "$HOME/.config/x" ] && [ -L "$HOME/other/y" ]
 }
 
-# brew lists every package but tmux and ghostty
-@test "packages.sh installs only the missing packages" {
-    fake brew "[ \"\$1\" != list ] || sed -n '/^formulae=(/,/^casks=/p' '$skill/packages.sh' | grep -oE '[a-z][a-z0-9-]+' | grep -vx -e tmux -e ghostty"
+@test "packages.sh installs and cleans up from the repo's Brewfile" {
+    # shellcheck disable=SC2016 # expanded by the fake, not here
+    fake brew 'echo "  in $PWD" >>"$(dirname "$0")/../log"'
     run "$skill/packages.sh"
     [ "$status" -eq 0 ]
-    same "$output" "tmux
-ghostty"
-    same "$(grep install "$t/log")" "brew install tmux
-brew install --cask ghostty"
+    same "$(cat "$t/log")" "brew bundle install --no-upgrade
+  in $(git rev-parse --show-toplevel)
+brew bundle cleanup --force
+  in $(git rev-parse --show-toplevel)"
 }
 
-@test "packages.sh lists every package the justfile installs" {
+# Otherwise packages.sh would remove what the justfile installs
+@test "the Brewfile lists every package the justfile installs" {
     local pkg
     # shellcheck disable=SC2013 # one package per word
     for pkg in $(grep -o 'brew install[^#]*' justfile | sed 's/brew install//; s/--cask//'); do
-        grep -qw -- "$pkg" "$skill/packages.sh" || { echo "missing: $pkg"; return 1; }
+        grep -qE "^(brew|cask) \"$pkg\"" Brewfile || { echo "missing: $pkg"; return 1; }
     done
 }
 
