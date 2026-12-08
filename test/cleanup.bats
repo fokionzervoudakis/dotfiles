@@ -10,6 +10,11 @@ setup() {
     PATH="$t/bin:$PATH"
 }
 
+# Stop the real tmux server a test started, even if the test failed
+teardown() {
+    [ -z "${TMUX_TMPDIR:-}" ] || tmux kill-server 2>/dev/null || true
+}
+
 # Write a fake command that logs its arguments, then runs the given shell code
 fake() {
     # shellcheck disable=SC2016 # expanded by the fake, not here
@@ -61,12 +66,25 @@ brew bundle cleanup --force
     [ "$status" -eq 0 ]
 }
 
-@test "tmux.sh fails when the server is older than .tmux.conf" {
+@test "tmux.sh fails when the server has not loaded the latest .tmux.conf" {
     touch "$HOME/.tmux.conf"
     fake tmux "echo 1 3.5"
     run "$skill/tmux.sh"
     [ "$status" -eq 1 ]
-    same "$output" "the tmux server is older than .tmux.conf"
+    same "$output" "the tmux server has not loaded the latest .tmux.conf"
+}
+
+# A real server on a private socket
+@test "tmux.sh passes once the server reloads .tmux.conf" {
+    export TMUX_TMPDIR=$t TMUX=
+    cp "$BATS_TEST_DIRNAME/../.tmux.conf" "$HOME/.tmux.conf"
+    tmux new -d 3>&- # bats waits for fd 3 to close, which the server would hold
+    tmux set -g @conf_loaded 1
+    run "$skill/tmux.sh"
+    [ "$status" -eq 1 ]
+    tmux source-file ~/.tmux.conf
+    run "$skill/tmux.sh"
+    [ "$status" -eq 0 ]
 }
 
 # The fake server reports version 3.4; tmux -V says what is installed
