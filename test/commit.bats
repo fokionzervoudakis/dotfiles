@@ -185,6 +185,16 @@ setup() {
     same "$("$skill/diff.sh" staged | grep '^+[ab]' | paste -sd ' ' -)" "+b2"
 }
 
+# Before the first commit there is no HEAD to diff against
+@test "diff.sh shows a repo's first changes" {
+    git init -q ../fresh && cd ../fresh || return 1
+    echo a1 >a
+    echo b1 >b
+    git add -A
+    same "$("$skill/diff.sh" | grep '^+[ab]' | paste -sd ' ' -)" "+a1 +b1"
+    same "$("$skill/diff.sh" a | grep '^+[ab]' | paste -sd ' ' -)" "+a1"
+}
+
 # The group replaces whatever was staged before, and a deleted file is a valid path
 @test "stage.sh unstages files outside the group and stages a deletion" {
     echo a2 >>a

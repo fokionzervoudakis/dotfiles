@@ -7,5 +7,9 @@ set -euo pipefail
 if [[ ${1:-} == staged ]]; then
   git diff --cached
 else
-  git diff HEAD -- "$@"
+  base=HEAD
+  if ! git rev-parse -q --verify HEAD >/dev/null; then
+    base=$(git hash-object -t tree /dev/null) # no commits yet: diff against an empty tree
+  fi
+  git diff "$base" -- "$@"
 fi
