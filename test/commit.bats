@@ -241,6 +241,17 @@ setup() {
     same "$(git rev-parse HEAD)" "$head"
 }
 
+# init is the root commit, so there is no HEAD~2 to rebase onto
+@test "test.sh tests a repo's first commit" {
+    echo c >c && git add c && git commit -qm c
+    head=$(git rev-parse HEAD)
+
+    run "$skill/test.sh" 2 'git log -1 --format=%s >>../seen'
+    [ "$status" -eq 0 ]
+    same "$(paste -sd ' ' ../seen)" "init c"
+    same "$(git rev-parse HEAD)" "$head"
+}
+
 # The middle commit is broken: the one after it is never tested
 @test "test.sh does not test commits after the one that fails" {
     for f in c d e; do echo "$f" >"$f" && git add "$f" && git commit -qm "$f"; done

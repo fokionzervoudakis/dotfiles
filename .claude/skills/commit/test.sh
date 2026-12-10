@@ -18,7 +18,13 @@ if [[ -z $cmd ]]; then
   exit 2
 fi
 
-if ! git rebase --autostash -x "$cmd" "HEAD~$count"; then
+# the last n commits include the root commit when HEAD~n does not exist
+base=HEAD~$count
+if ! git rev-parse -q --verify "$base^{commit}" >/dev/null; then
+  base=--root
+fi
+
+if ! git rebase --autostash -x "$cmd" "$base"; then
   echo "fix it, git commit --amend, git rebase --continue (or git rebase --abort)"
   exit 1
 fi
