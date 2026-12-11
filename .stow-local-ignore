@@ -11,6 +11,7 @@
 /test
 
 Brewfile
+LICENSE
 README.md
 justfile
 CLAUDE.md
