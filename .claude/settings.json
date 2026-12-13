@@ -82,7 +82,6 @@
       "Bash(git push *+*)",
       "Bash(git push *--no-verify*)",
       "Bash(git psf *)",
-      "Bash(git psn *)",
       "Bash(git reset --hard *)",
       "Bash(git clean -f*)",
       "Bash(git cl *)",
