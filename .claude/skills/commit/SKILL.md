@@ -38,7 +38,7 @@ The scripts are in this skill's directory.
    a. `stage.sh <path>...` with this group's files (not with staged: it is already staged). For a file split between groups, write this group's hunks of `diff.sh <path>` to a `.patch` file in the scratchpad and pass that instead of the path.
    b. `commit.sh "<subject>" ["<body>"]`, and show the hash and subject it prints. If it fails, show its output and stop.
 
-5. `test.sh <number of commits made>`. If it says there is no test command, ask for one and run it again with the command. If it fails, show its output.
+5. `test.sh <number of commits made>`. If it says there is no test command, ask for one and run `test.sh <number of commits made> "<command>"`. If it fails, show its output.
 
 **Message**
 - Subject: imperative, lowercase, no trailing period, under ~50 characters, ASCII only.
