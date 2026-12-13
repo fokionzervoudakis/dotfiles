@@ -1,6 +1,7 @@
 ---
 name: commit
-description: Commit the working tree, grouping unrelated changes and committing them one group at a time, then testing each new commit. Use whenever the user wants to commit, "make a commit", "commit my changes", or "commit this". If there is nothing to commit, say so and stop.
+description: Commit the working tree, one commit per group of related changes, and test each.
+disable-model-invocation: true
 argument-hint: "[staged]"
 ---
 

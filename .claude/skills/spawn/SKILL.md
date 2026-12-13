@@ -1,6 +1,7 @@
 ---
 name: spawn
-description: Hand the work agreed in this conversation to a new Claude session in its own tmux window and git worktree of the current repo. Confirms the work with the user, then opens the window; the session implements it and nothing else. Use when the user invokes /spawn, or asks to "spawn a session", "farm this out", or similar.
+description: Hand the agreed work to a new Claude session in its own tmux window and worktree.
+disable-model-invocation: true
 ---
 
 # Spawn

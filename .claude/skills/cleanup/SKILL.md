@@ -1,6 +1,7 @@
 ---
 name: cleanup
-description: Bring this machine back in line with the dotfiles repo - restow, remove dangling links, make Homebrew match the Brewfile, and offer to remove orphaned vim.pack plugins and to restart a stale tmux server. Changes the machine, never the repo. Use when the user invokes /cleanup, says "restow" or "sync my machine", or has just pulled, added, renamed, or removed a file, plugin, or package.
+description: Bring this machine back in line with the dotfiles repo.
+disable-model-invocation: true
 ---
 
 # Cleanup
