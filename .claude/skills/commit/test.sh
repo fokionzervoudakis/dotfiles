@@ -1,17 +1,23 @@
 #!/usr/bin/env bash
 # Run the command on each of the last n commits, oldest first, and stop at the
-# first that fails. With no command, run lint and test from the justfile or
-# Makefile.
+# first that fails. With no command, run whichever of lint and test the
+# justfile or Makefile has.
 # Usage: test.sh <n> [command]
 set -euo pipefail
 
 count=$1
 cmd=${2:-}
 
-if [[ -z $cmd && -f justfile ]]; then
-  cmd="just lint && just test"
-elif [[ -z $cmd && -f Makefile ]]; then
-  cmd="make lint && make test"
+if [[ -z $cmd ]]; then
+  for recipe in lint test; do
+    if [[ -f justfile ]]; then
+      just --show "$recipe" >/dev/null 2>&1 || continue
+      cmd+="${cmd:+ && }just $recipe"
+    elif [[ -f Makefile ]]; then
+      make -n "$recipe" >/dev/null 2>&1 || continue
+      cmd+="${cmd:+ && }make $recipe"
+    fi
+  done
 fi
 if [[ -z $cmd ]]; then
   echo "no test command: pass one"

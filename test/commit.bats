@@ -231,6 +231,32 @@ setup() {
     [ -f ../justed ] && [ ! -f ../made ]
 }
 
+# With neither recipe there is nothing to run, so no rebase is left to abort
+@test "test.sh without a command fails when the justfile or Makefile has no lint or test" {
+    for file in justfile Makefile; do
+        printf 'install:\n\ttrue\n' >"$file"
+        git add -A && git commit -qm "$file"
+
+        run "$skill/test.sh" 1
+        [ "$status" -eq 2 ]
+        same "$output" "no test command: pass one"
+        [ ! -d .git/rebase-merge ]
+        git rm -q "$file" && git commit -qm "remove $file"
+    done
+}
+
+@test "test.sh without a command runs the only one of lint and test there is" {
+    for file in justfile Makefile; do
+        for recipe in lint test; do
+            printf '%s:\n\techo %s %s >>../seen\n' "$recipe" "$file" "$recipe" >"$file"
+            git add -A && git commit -qm "$file $recipe"
+            "$skill/test.sh" 1
+        done
+        git rm -q "$file" && git commit -qm "remove $file"
+    done
+    same "$(paste -sd , ../seen)" "justfile lint,justfile test,Makefile lint,Makefile test"
+}
+
 @test "test.sh with a command ignores the justfile" {
     printf 'lint:\n\tfalse\ntest:\n\tfalse\n' >justfile
     git add justfile && git commit -qm just
