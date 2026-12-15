@@ -78,13 +78,13 @@ go:
 [group('dev')]
 test:
     @echo "{{RED}}{{BOLD}}Running tests...{{RESET}}"
-    @bats test
+    @bats --pretty --timing --print-output-on-failure test
 
 # Check this machine: zsh and Neovim start cleanly, the tools the configs run are installed, and stow can link
 [group('dev')]
 health:
     @echo "{{RED}}{{BOLD}}Checking this machine...{{RESET}}"
-    @bats health
+    @bats --pretty --timing --print-output-on-failure health
 
 # Upgrade the Homebrew packages, the Neovim plugins, and the Mason tools, then check this machine
 [group('dev')]
