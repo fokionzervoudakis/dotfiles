@@ -22,7 +22,7 @@ setup() {
     cd "$BATS_TEST_TMPDIR" || return 1
     TMUX=x run "$skill/check.sh"
     [ "$status" -eq 1 ]
-    same "$output" "not inside a git repo"
+    same "$output" "not inside a git repo: run $skill/check.sh by absolute path from the repo, not from the skill's directory"
 }
 
 @test "check.sh passes inside tmux and a git repo" {

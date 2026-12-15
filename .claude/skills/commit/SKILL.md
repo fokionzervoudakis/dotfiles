@@ -23,7 +23,7 @@ commit [staged]
 
 The scripts are in this skill's directory.
 
-1. `check.sh [staged]`. If it fails, say there is nothing to commit and stop.
+1. `check.sh [staged]`. If it fails, show its output and stop.
 
 2. `scan.sh [staged]`. If it fails, show its output and stop.
 
