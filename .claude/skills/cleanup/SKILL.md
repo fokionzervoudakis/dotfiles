@@ -24,7 +24,7 @@ cleanup
 
 **Steps**
 
-The scripts are in this skill's directory.
+The scripts are in this skill's directory. Run them by absolute path from the dotfiles repo; don't `cd` into the skill's directory, because steps such as `just stow` need the repo.
 
 1. `just stow`. If it reports a conflict, diff that file against the repo's copy; never delete it.
 

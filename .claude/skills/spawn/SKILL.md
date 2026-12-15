@@ -20,7 +20,7 @@ spawn
 
 **Steps**
 
-The scripts are in this skill's directory.
+The scripts are in this skill's directory. Run them by absolute path from the repo you are working in; they run git in the current directory, so don't `cd` into the skill's directory.
 
 1. `check.sh`. If it fails, show its output and stop.
 
