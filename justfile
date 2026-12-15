@@ -93,6 +93,8 @@ update:
     brew upgrade --yes # no confirmation prompt
     nvim --headless -c PackUpdate -c qa
     @echo # nvim's output ends without a newline
+    nvim --headless -c "lua require('nvim-treesitter').update():wait()" -c qa # the PackChanged hook's :TSUpdate is async, so qa above cuts it off
+    @echo
     nvim --headless -c MasonToolsUpdateSync -c qa
     @echo
     just health
