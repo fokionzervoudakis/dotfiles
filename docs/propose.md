@@ -4,6 +4,7 @@ Logged by /propose so it doesn't repeat itself, newest first. Entries start as p
 
 Columns: date | scope (if logged) | status | title - description | Reason: why it was rejected (if confirmed) | lessons
 
+- 2026-12-15 | low | built | Drop NODE_PATH from .zprofile - delete the `export NODE_PATH=...` line, a leftover from the first commit that nothing reads, since the only global npm packages (openspec, mermaid-cli) are run as commands from PATH, never loaded with `require`. | Lessons: none
 - 2026-12-12 | low | built | Turn off Claude's commit and PR attribution in settings - set `"attribution": false` in the tracked .claude/settings.json and drop the "Add no trailers" line from the /commit skill, so no commit or PR that Claude writes in any repo carries a `Co-Authored-By` or `Claude-Session` line or the "Generated with Claude Code" footer, whether or not it went through /commit. | Lessons: none
 
 - 2026-12-11 | low | rejected | One stylua instead of two - brew install stylua in the git recipe (the Brewfile already keeps it for code-tree, so it is on PATH today), have `just lint` call `stylua`, and drop stylua from mason.lua along with the git recipe's headless `MasonInstall stylua` step, so Neovim, lint and code-tree all run the one Homebrew copy; this reverses the stylua part of 2026-10-11 "Stop brew-installing tools Mason already supplies", because the Homebrew copy now stays installed either way. | Reason: dotfiles stays self-contained rather than relying on a copy another repo installs | Lessons: none

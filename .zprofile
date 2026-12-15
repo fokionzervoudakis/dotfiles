@@ -25,8 +25,6 @@ path=(
     $path
 )
 
-export NODE_PATH="$HOMEBREW_PREFIX/lib/node_modules/"
-
 export JQ_COLORS='36;1:35;1:33;1:34;1:38;1:32;1:90;1:97;1:49'
 
 # starship draws the virtualenv indicator itself
