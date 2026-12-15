@@ -17,8 +17,6 @@ $rust\
 $ruby\
 $lua\
 $python\
-$aws\
-$kubernetes\
 $line_break\
 $character"""
 
@@ -96,15 +94,6 @@ symbol = " "
 
 [python]
 symbol = " "
-
-[aws]
-symbol = " "
-style = "peach"
-
-[kubernetes]
-symbol = "󱃾 "
-disabled = false
-style = "sky"
 
 # matches the tide_cmd_duration_threshold this replaces
 [cmd_duration]
