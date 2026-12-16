@@ -8,7 +8,7 @@
     d = diff
     dc = diff --cached
     f = fetch --prune
-    l = log --graph --oneline -30
+    l = log --graph --format='%C(auto)%h %C(dim)%cr%C(auto)%d %s' -30
     pl = pull
     ps = push
     psf = push --force-with-lease
