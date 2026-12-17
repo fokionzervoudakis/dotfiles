@@ -55,6 +55,7 @@ alias dback=backup_dry_run
 alias c=clear
 alias cat=bat
 alias cl=claude
+alias clr='claude --resume'
 
 alias diff='diff --color'
 
