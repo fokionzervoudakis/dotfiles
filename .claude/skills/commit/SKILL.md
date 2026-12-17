@@ -29,7 +29,7 @@ The scripts are in this skill's directory. Run them by absolute path from the re
 
 3. Group the changes:
    a. Read `diff.sh`; with staged, `diff.sh staged`.
-   b. Group them by intent: changes go in separate groups only if one could be reverted without the others.
+   b. Group them by intent. Keep closely related changes as one group; split only changes that are clearly distinct pieces of work.
    c. A file can be split between groups.
    d. With staged, make it one group.
    e. Show the groups, one line each: the message and its files.
