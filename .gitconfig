@@ -8,10 +8,10 @@
     d = diff
     dc = diff --cached
     f = fetch --prune
-    l = log --graph --format='%C(auto)%h %C(dim)%cr%C(auto)%d %s' -30
     pl = pull
     ps = push
     psf = push --force-with-lease
+    r = log --graph --format='%C(auto)%h %C(dim)%cr%C(auto)%d %s' -30
     st = status -s
 [core]
     editor = nvim
