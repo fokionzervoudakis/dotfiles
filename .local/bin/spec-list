@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Print `openspec list` for every repo in <src-dir> that uses OpenSpec, with
+# task counts coloured by progress as the repos' openspec-summary.sh hooks do.
+# Usage: spec-list <src-dir>
+set -u
+
+[ $# -eq 1 ] || { echo "usage: $(basename "$0") <src-dir>" >&2; exit 2; }
+
+esc=$(printf '\033')
+bold="${esc}[1m"
+grey="${esc}[90m"
+yellow="${esc}[33m"
+green="${esc}[32m"
+reset="${esc}[0m"
+
+not_started=' (0/[0-9]+ tasks)'          # e.g. "0/20 tasks"
+in_progress=' ([1-9][0-9]*/[0-9]+ tasks)' # e.g. "4/20 tasks"
+complete='(✓ Complete)'
+
+colour() {
+  sed -E \
+    -e "s|$not_started| ${grey}\1${reset}|" \
+    -e "s|$in_progress| ${yellow}\1${reset}|" \
+    -e "s|$complete|${green}\1${reset}|"
+}
+
+for r in "$1"/*/; do
+  [ -d "$r/openspec" ] || continue
+  echo "${bold}$(basename "$r")${reset}"
+  # Drop the "Changes:" heading; the repo name above replaces it.
+  (cd "$r" && openspec list) | tail -n +2 | colour
+done
