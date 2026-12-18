@@ -16,7 +16,10 @@ stamp() {
 }
 
 case "${1:-}" in
-  stamp) "$@" ;;
+  stamp)
+    shift
+    stamp "$@"
+    ;;
   *)
     echo "usage: improve.sh stamp <files>" >&2
     exit 1

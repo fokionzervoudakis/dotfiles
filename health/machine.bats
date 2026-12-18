@@ -17,19 +17,22 @@ zsh_startup() {
     quiet nvim --headless -c 'luafile scripts/nvim-tools.lua' +qa
 }
 
+# Print the program each tmux popup runs: the first word after -w's value, e.g.
+#   display-popup -E -T " git log " -d "#{pane_current_path}" -h "90%" -w "90%" lazygit log
+popup_programs() {
+    tmux -L dotfiles-health -f /dev/null start-server \; source-file .tmux.conf \; list-keys |
+        grep display-popup |
+        sed -E 's/.* -w [^ ]+ "?([^ "]+).*/\1/'
+}
+
 # A missing program fails without a message: the popup closes as soon as the
-# shell reports it, and the status line goes blank. The popup programs are read
-# from tmux's own key list, so a new binding is checked too.
+# shell reports it, and the status line (jq) goes blank.
 @test "tmux keys and the Claude status line can run their programs" {
     local prog found=0 missing=0
     while IFS= read -r prog; do
         found=1
         command -v "$prog" >/dev/null || { echo "missing: $prog"; missing=1; }
-    done < <(
-        tmux -L dotfiles-health -f /dev/null start-server \; source-file .tmux.conf \; list-keys |
-            sed -nE 's/.*display-popup( -[A-Za-z]( "[^"]*"| [^-" ][^ ]*)?)* "?([^ "]*).*/\3/p'
-        sed -n '1s/^#!.*env -S \([^ ]*\).*/\1/p' .claude/statusline.jq
-    )
+    done < <(popup_programs; echo jq)
     [ "$found" = 1 ] || { echo 'found no programs to check'; return 1; }
     [ "$missing" = 0 ]
 }

@@ -10,14 +10,26 @@ git rev-parse --git-dir >/dev/null 2>&1 || { echo "not inside a git repo: run $0
 count=$1
 cmd=${2:-}
 
+# no command: build e.g. "just lint && just test" from the recipes that exist
 if [[ -z $cmd ]]; then
   for recipe in lint test; do
+    step=''
     if [[ -f justfile ]]; then
-      just --show "$recipe" >/dev/null 2>&1 || continue
-      cmd+="${cmd:+ && }just $recipe"
+      if just --show "$recipe" >/dev/null 2>&1; then
+        step="just $recipe"
+      fi
     elif [[ -f Makefile ]]; then
-      make -n "$recipe" >/dev/null 2>&1 || continue
-      cmd+="${cmd:+ && }make $recipe"
+      if make -n "$recipe" >/dev/null 2>&1; then
+        step="make $recipe"
+      fi
+    fi
+    if [[ -z $step ]]; then
+      continue
+    fi
+    if [[ -z $cmd ]]; then
+      cmd=$step
+    else
+      cmd="$cmd && $step"
     fi
   done
 fi
