@@ -12,7 +12,6 @@ require('mason-tool-installer').setup {
     'gopls', -- gopls, enabled below
     'jdtls', -- ftplugin/java.lua
     'prettier', -- conform.nvim: css, html, javascript, typescript
-    'shfmt', -- conform.nvim: bash, sh
     'sql-formatter', -- conform.nvim: sql
     'typescript-language-server', -- ts_ls, enabled below
   },
