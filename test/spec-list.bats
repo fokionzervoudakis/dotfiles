@@ -30,3 +30,10 @@ EOF
     same "$output" "$(printf '%s\n  x  %s\n  y  %s\n  z  %s' \
         "${esc}[1ma${esc}[0m" "${esc}[90m0/3 tasks${esc}[0m" "${esc}[33m2/3 tasks${esc}[0m" "${esc}[32m✓ Complete${esc}[0m")"
 }
+
+@test "spec-list keeps openspec's message when a repo has no changes" {
+    printf '#!/bin/sh\necho "No active changes found."\n' > bin/openspec
+    run "$script" src
+    esc=$(printf '\033')
+    same "$output" "$(printf '%s\nNo active changes found.' "${esc}[1ma${esc}[0m")"
+}

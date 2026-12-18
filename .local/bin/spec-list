@@ -28,5 +28,5 @@ for r in "$1"/*/; do
   [ -d "$r/openspec" ] || continue
   echo "${bold}$(basename "$r")${reset}"
   # Drop the "Changes:" heading; the repo name above replaces it.
-  (cd "$r" && openspec list) | tail -n +2 | colour
+  (cd "$r" && openspec list) | grep -v '^Changes:$' | colour
 done
