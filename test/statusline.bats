@@ -20,3 +20,21 @@ statusline_colors() {
 @test "statusline shows the model before usage is sent" {
     .claude/statusline.jq <<<'{"model":{"display_name":"M"}}' | grep -q M
 }
+
+# The status line in the TZ=UTC time zone for the JSON in $1, without colors
+statusline_text() {
+    TZ=UTC .claude/statusline.jq <<<"$1" | sed $'s/\033\\[[0-9]*m//g'
+}
+
+# Each limit also shows when it resets: the clock time for the 5-hour
+# window, the weekday for the 7-day one (1738425600 is Sat 2025-02-01 16:00 UTC)
+@test "statusline shows when each limit resets" {
+    same "$(statusline_text '{"model":{"display_name":"M"},"rate_limits":{"five_hour":{"used_percentage":10,"resets_at":1738425600},"seven_day":{"used_percentage":80,"resets_at":1738425600}}}')" \
+        'M | session 10% resets 16:00 | weekly 80% resets Sat'
+}
+
+# With no reset time sent, nothing is added after the percentage
+@test "statusline leaves out the reset time when not sent" {
+    same "$(statusline_text '{"model":{"display_name":"M"},"rate_limits":{"five_hour":{"used_percentage":49},"seven_day":{"used_percentage":90}}}')" \
+        'M | session 49% | weekly 90%'
+}
