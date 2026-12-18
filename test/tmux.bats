@@ -121,7 +121,7 @@ new_pane() {
         TMUX="$tmux_env" TMUX_PANE="$pane_a" sh -c "$cmd"
         state=$(t show-options -wqv -t "$win_a" @claude)
         case $state in
-        working | blocked | 'done' | '') ran=1 ;;
+        working | blocked | 'done' | error | '') ran=1 ;;
         *) echo "unknown state '$state' from: $cmd"; return 1 ;;
         esac
     done < <(jq -r '.. | .command? // empty | select(test("@claude"))' .claude/settings.json)
@@ -141,6 +141,11 @@ new_pane() {
 @test "next-claude wraps past the last window" {
     marks - working 'done' blocked
     next_claude "$win_d" "$win_c"
+}
+
+@test "next-claude stops at a failed window" {
+    marks - working error -
+    next_claude "$win_a" "$win_c"
 }
 
 @test "next-claude stays put when nothing is waiting elsewhere" {
@@ -172,8 +177,8 @@ new_pane() {
     new_pane c s1:
 }
 
-# Load the hooks from .tmux.conf, then visit windows b and c. The visited done
-# window loses its mark; the blocked one and the unvisited done one keep theirs.
+# Load the hooks from .tmux.conf, then visit windows b, c and e: visited done and
+# error marks clear; blocked and unvisited ones stay.
 # The jump into another session needs an attached client, which this server has
 # none of, so that hook is only checked by hand.
 @test "visiting a finished window clears its mark" {
@@ -182,11 +187,16 @@ new_pane() {
         eval "t $line"
     done < <(grep '^set-hook ' .tmux.conf)
     marks 'done' blocked 'done' -
+    t new-window -d -t s1: -n e # window e, failed, closed again below
+    t set -w -t s1:e @claude error
     t select-window -t "$win_b"
     t select-window -t "$win_c"
+    t select-window -t s1:e
     same "$(t show-options -wqv -t "$win_a" @claude)" 'done'
     same "$(t show-options -wqv -t "$win_b" @claude)" blocked
     same "$(t show-options -wqv -t "$win_c" @claude)" ''
+    same "$(t show-options -wqv -t s1:e @claude)" ''
+    t kill-window -t s1:e
     t set-hook -gu session-window-changed
     t set-hook -gu client-session-changed
     t select-window -t "$win_a" # put s1 back on window a for the other tests
