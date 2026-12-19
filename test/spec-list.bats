@@ -37,3 +37,9 @@ EOF
     esc=$(printf '\033')
     same "$output" "$(printf '%s\nNo active changes found.' "${esc}[1ma${esc}[0m")"
 }
+
+@test "spec-list fails on a folder that does not exist" {
+    run "$script" nope
+    [ "$status" -eq 1 ]
+    same "$output" "error: nope does not exist"
+}
