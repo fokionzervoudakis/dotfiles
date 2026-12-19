@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Print `openspec list` for every repo in <src-dir> that uses OpenSpec, with
-# task counts coloured by progress as the repos' openspec-summary.sh hooks do.
+# Print `openspec list` for each OpenSpec repo in <src-dir>, coloured like the hooks.
 # Usage: spec-list <src-dir>
 set -u
 
@@ -20,6 +19,7 @@ complete='(✓ Complete)'
 
 colour() {
   sed -E \
+    -e "s|^([^ ].*)|${bold}\1${reset}|" \
     -e "s|$not_started| ${grey}\1${reset}|" \
     -e "s|$in_progress| ${yellow}\1${reset}|" \
     -e "s|$complete|${green}\1${reset}|"
@@ -27,7 +27,9 @@ colour() {
 
 for r in "$1"/*/; do
   [ -d "$r/openspec" ] || continue
-  echo "${bold}$(basename "$r")${reset}"
-  # Drop the "Changes:" heading; the repo name above replaces it.
-  (cd "$r" && openspec list) | grep -v '^Changes:$' | colour
-done
+  basename "$r"
+  # Drop openspec's heading and empty message; tab-separate the columns.
+  (cd "$r" && openspec list) |
+    grep -v -e '^Changes:$' -e '^No active changes found.$' |
+    sed -E 's/([^ ])  +/\1\t/g'
+done | column -t -s "$(printf '\t')" | colour
