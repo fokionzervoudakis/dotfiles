@@ -23,7 +23,7 @@ brew "tmux"                     # dotfiles
 # justfile: jq
 brew "jq"                       # dotfiles, citely, code-tree, notes
 
-# justfile: git
+# justfile: install
 brew "gh"                       # dotfiles
 brew "betterleaks"              # dotfiles, algo-go, algo-java, bip-0039, blue-marble, citely, code-tree, fz-cv, macros, notes, notes-ar, piggy-bank, uav-missions, vault
 brew "shellcheck"               # dotfiles, citely, code-tree, notes, vault
