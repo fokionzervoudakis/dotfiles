@@ -8,6 +8,7 @@ local org_dir = vim.fn.expand '~/repos/orgfiles'
 require('orgmode').setup {
   org_agenda_files = org_dir .. '/**/*',
   org_default_notes_file = org_dir .. '/refile.org',
+  org_startup_folded = 'content', -- Show two heading levels on open
   -- Keep { and } as Vim's paragraph motions instead of heading jumps
   mappings = {
     org = {
