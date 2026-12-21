@@ -13,10 +13,8 @@ This is the repository for my dotfiles. To install on macOS:
 brew install just
 git clone git@github.com:zerdaks/dotfiles.git
 cd dotfiles/
-just stow
-just git
+just install
 exec zsh
-just --list # then run the recipes you need
 ```
 
 Rerun `just stow` after adding a new file to the repo. Stow links files

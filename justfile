@@ -8,8 +8,20 @@ RED := `printf "\033[31m"`
 RESET := `printf "\033[0m"`
 
 # List available recipes
+[private]
 default:
     just --list
+
+# Link the dotfiles, install every tool the configs use, and enable the repo's Git hooks
+[group('setup')]
+install: stow githooks shell terminal nvim claude # the pre-push hook runs lint and test, which need shell, terminal and nvim
+    brew install gh # GitHub's command-line tool
+    brew install betterleaks # run by hooks/pre-push and .config/git/hooks/pre-push
+    brew install shellcheck # run by `just lint`
+    brew install bats-core # runs `just test` and `just health`
+    brew install lazygit # opened by prefix g g and prefix g l in .tmux.conf
+    brew install git-delta # diff renderer for .config/lazygit
+    [ -x ~/.local/share/nvim/mason/bin/stylua ] || nvim --headless -c 'MasonInstall stylua' -c qa # install stylua for `just lint`; otherwise it is missing until Neovim is first opened
 
 # Install stow and link the dotfiles into $HOME
 [group('setup')]
@@ -19,6 +31,7 @@ stow:
 
 # Install the zsh prompt and plugins, and the tools .zshrc aliases
 [group('setup')]
+[private]
 shell:
     brew install starship zoxide zsh-autosuggestions zsh-syntax-highlighting
     brew install fzf # sourced by .zshrc; also used by the tmux pickers and the zsh functions
@@ -29,6 +42,7 @@ shell:
 
 # Install Ghostty, the Nerd Font, and tmux
 [group('setup')]
+[private]
 terminal:
     brew install --cask ghostty # configured by .config/ghostty/config
     brew install --cask font-hack-nerd-font # set in .config/ghostty/config; draws the icons in Neovim and eza
@@ -36,32 +50,25 @@ terminal:
 
 # Install Claude Code
 [group('setup')]
+[private]
 claude: jq
     curl -fsSL https://claude.ai/install.sh | bash # installs to ~/.local/bin, which .zprofile puts on PATH
 
 # Install jq
 [group('setup')]
+[private]
 jq:
     brew install jq # runs .claude/statusline.jq; also used by conform.lua
 
-# Install Git tools and enable the repo's Git hooks
-[group('setup')]
-git: githooks jq shell terminal nvim # the pre-push hook runs lint and test, which need the last four
-    brew install gh # GitHub's command-line tool
-    brew install betterleaks # run by hooks/pre-push and .config/git/hooks/pre-push
-    brew install shellcheck # run by `just lint`
-    brew install bats-core # runs `just test` and `just health`
-    brew install lazygit # opened by prefix g g and prefix g l in .tmux.conf
-    brew install git-delta # diff renderer for .config/lazygit
-    [ -x ~/.local/share/nvim/mason/bin/stylua ] || nvim --headless -c 'MasonInstall stylua' -c qa # install stylua for `just lint`; otherwise it is missing until Neovim is first opened
-
 # Install Git hooks
 [group('setup')]
+[private]
 githooks:
     git config core.hooksPath hooks # run hooks/pre-push before every push
 
 # Install Neovim and its external dependencies
 [group('setup')]
+[private]
 nvim: go jq
     brew install neovim
     brew install tree-sitter-cli # builds the parsers nvim-treesitter installs
@@ -71,6 +78,7 @@ nvim: go jq
 
 # Install Go
 [group('setup')]
+[private]
 go:
     brew install go # Mason builds gopls and goimports with it
 

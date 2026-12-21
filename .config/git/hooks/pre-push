@@ -4,7 +4,7 @@
 
 # block the push rather than skip the scan when betterleaks is missing
 if ! command -v betterleaks >/dev/null; then
-    echo "betterleaks is not installed; run 'just git' in the dotfiles repo" >&2
+    echo "betterleaks is not installed; run 'just install' in the dotfiles repo" >&2
     exit 1
 fi
 
