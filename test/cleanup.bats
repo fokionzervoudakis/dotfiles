@@ -40,6 +40,22 @@ $HOME/.config/a/b/c"
     [ -L "$HOME/.config/here" ] && [ -L "$HOME/.config/x" ] && [ -L "$HOME/other/y" ]
 }
 
+# Folders still in use, and the folders searched, stay
+@test "links.sh removes the folders its links leave empty" {
+    mkdir -p "$HOME/.claude/skills/gone/sub" "$HOME/.claude/skills/kept" "$HOME/.config/a"
+    ln -s ../../../../../dotfiles/gone "$HOME/.claude/skills/gone/sub/x"
+    ln -s ../../../dotfiles/gone "$HOME/.claude/skills/kept/x"
+    touch "$HOME/.claude/skills/kept/y"
+    ln -s ../../dotfiles/gone "$HOME/.config/a/x"
+
+    run "$skill/links.sh"
+    [ "$status" -eq 0 ]
+    [ ! -e "$HOME/.claude/skills/gone" ]
+    [ ! -e "$HOME/.config/a" ]
+    [ -f "$HOME/.claude/skills/kept/y" ]
+    [ -d "$HOME/.config" ]
+}
+
 @test "packages.sh installs and cleans up from the repo's Brewfile" {
     # shellcheck disable=SC2016 # expanded by the fake, not here
     fake brew 'echo "  in $PWD" >>"$(dirname "$0")/../log"'
