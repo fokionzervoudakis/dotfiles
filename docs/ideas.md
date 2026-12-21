@@ -1,3 +1,4 @@
 # Ideas
 
 - BHQF | 2026-12-21 | fix | accepted | /cleanup leaves empty folders behind - links.sh deletes dangling links into the repo but not the folders stow made for them, so a removed skill leaves an empty folder such as ~/.claude/skills/propose; remove each emptied parent folder too. Check: `ls -A ~/.claude/skills/propose` prints nothing, though the repo has no such folder. |  | Lessons: none
+- IZWQ | 2026-12-21 | fix | accepted | Brewfile names a recipe that is gone - 2edeaca replaced the git recipe with install, but the Brewfile still heads gh, betterleaks, shellcheck, bats-core, lazygit and git-delta with `# justfile: git`; rename that heading to `# justfile: install`. The other recipe headings (stow, shell, terminal, jq, nvim, go) still exist, and the `just terminal` in .config/starship.toml still runs. Check: `just --show git` fails. |  | Lessons: none
