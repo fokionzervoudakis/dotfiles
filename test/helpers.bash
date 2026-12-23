@@ -1,5 +1,9 @@
 # Shared by the .bats files.
 
+# In a worktree, git hooks and `git rebase -x` set these, which would point the
+# tests at the real repo
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+
 # Run from the repo root so the relative paths in the tests resolve
 setup() {
     cd "$BATS_TEST_DIRNAME/.." || return 1
