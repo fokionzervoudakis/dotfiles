@@ -1,0 +1,7 @@
+# The default rules, minus the nvim lockfile: its commit hashes look like API keys
+prefilter = '''
+matchesAny(attributes["path"], [`(?:^|/)nvim-pack-lock\.json$`])
+'''
+
+[extend]
+useDefault = true
