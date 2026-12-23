@@ -16,7 +16,7 @@ if [[ ${1:-} != staged ]]; then
   git add -A
 fi
 
-if ! betterleaks git --pre-commit --staged --no-banner; then
+if ! git diff --cached | betterleaks stdin --no-banner; then
   git read-tree "$staged_before"
   exit 1
 fi
