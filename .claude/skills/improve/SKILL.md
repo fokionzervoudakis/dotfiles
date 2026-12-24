@@ -19,19 +19,23 @@ Write only to `docs/ideas.md`.
 7. If none is worth it, say only `Nothing found.` and stop.
 8. Find every other place with the same problem or gap.
 9. Log it as `proposed`, with an ID from `id.sh`.
-10. Pitch it in exactly this shape, and say nothing else:
+10. Pitch it as rendered markdown in this shape, fencing only the examples, and say nothing else:
 
-    ```
-    <ID> - <title>
+    ````
+    **<ID> - <title>**
 
     <the problem in one plain line>
 
-    Today:
-      <example>
-
-    With the fix:
-      <example>
+    **Today**
     ```
+    <example>
+    ```
+
+    **With the fix**
+    ```
+    <example>
+    ```
+    ````
 
 11. Ask "Accept or reject?" in plain text.
 12. If accepted, log it as `accepted`.
