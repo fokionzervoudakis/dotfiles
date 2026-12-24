@@ -324,3 +324,37 @@ setup() {
     same "$(git show HEAD~1:c)" "ok"
     [ ! -d .git/rebase-merge ]
 }
+
+# Git prints paths from the repo root, so the scripts must read them from there
+@test "stage.sh and diff.sh take paths from the root when run in a subfolder" {
+    mkdir sub
+    echo b2 >>b
+    cd sub
+
+    [ -n "$("$skill/diff.sh" b)" ]
+    "$skill/stage.sh" b
+    same "$(git diff --cached --name-only)" "b"
+}
+
+@test "stage.sh applies a whole patch when run in a subfolder" {
+    mkdir sub
+    echo c >sub/c
+    git add sub && git commit -qm sub
+    echo b2 >>b
+    echo c2 >>sub/c
+    "$skill/diff.sh" >../both.patch
+    cd sub
+
+    "$skill/stage.sh" "$BATS_TEST_TMPDIR/both.patch"
+    same "$(git diff --cached --name-only | paste -sd ' ' -)" "b sub/c"
+}
+
+@test "test.sh finds the root Makefile when run in a subfolder" {
+    printf 'test:\n\ttouch ../tested\n' >Makefile
+    git add Makefile && git commit -qm make
+    mkdir sub
+    cd sub
+
+    "$skill/test.sh" 1
+    [ -f "$BATS_TEST_TMPDIR/tested" ]
+}
