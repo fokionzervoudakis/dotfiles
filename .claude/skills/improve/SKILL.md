@@ -19,7 +19,8 @@ Write only to `docs/ideas.md`.
 7. If none is worth it, say only `Nothing found.` and stop.
 8. Find every other place with the same problem or gap.
 9. Log it as `proposed`, with an ID from `id.sh`.
-10. Pitch it as rendered markdown in this shape, fencing only the examples, and say nothing else:
+10. Pitch it as rendered markdown in this shape, and say nothing else.
+    Fence only the examples, one case each with no prose:
 
     ````
     **<ID> - <title>**
