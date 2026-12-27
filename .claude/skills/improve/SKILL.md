@@ -41,6 +41,7 @@ Write only to `docs/ideas.md`.
 13. If rejected, suggest a reason. Once one is confirmed, log it as `rejected`.
 14. Say only `<ID> accepted. Build?` or `<ID> rejected: <reason>.`
 15. If the fix changes, now or during the build, log `Changed: <what and why>` as the reason.
+    Leave out implementation details.
     Keep the rest of the entry as pitched.
 
 Log line:
