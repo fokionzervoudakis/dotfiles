@@ -28,6 +28,31 @@ setup() {
     same "$output" "nothing to commit"
 }
 
+# Each one hits a conflict, so git stops partway
+@test "check.sh fails while a merge, rebase, cherry-pick or revert is unfinished" {
+    git switch -qc other
+    echo other >b
+    git commit -qam other
+    git switch -q -
+    echo b2 >b
+    git commit -qam b2
+    echo b3 >b
+    git commit -qam b3
+
+    local step
+    for step in "merge other" "rebase other" "cherry-pick other" "revert HEAD~1"; do
+        # shellcheck disable=SC2086 # split into the command and its argument
+        run git $step
+        [ "$status" -ne 0 ]
+        echo resolved >b
+        git add b
+        run "$skill/check.sh"
+        [ "$status" -eq 1 ]
+        same "$output" "a ${step%% *} is in progress: finish or abort it first"
+        git "${step%% *}" --abort
+    done
+}
+
 # A fake betterleaks that always finds a secret
 @test "scan.sh puts back what was staged when it finds a secret" {
     mkdir ../bin
