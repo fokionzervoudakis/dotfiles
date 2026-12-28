@@ -128,6 +128,17 @@ new_pane() {
     [ "$ran" = 1 ] || { echo 'found no hooks that write @claude'; return 1; }
 }
 
+# Claude runs PostToolUse only when a tool succeeds, so a failed one needs its own hook
+@test "a blocked mark clears when the approved tool runs, even if it fails" {
+    local event cmd
+    for event in PostToolUse PostToolUseFailure; do
+        marks blocked - - -
+        cmd=$(jq -r ".hooks.${event}[]?.hooks[].command" .claude/settings.json)
+        TMUX="$tmux_env" TMUX_PANE="$pane_a" sh -c "$cmd"
+        same "$(t show-options -wqv -t "$win_a" @claude)" working
+    done
+}
+
 @test "next-claude skips a working window" {
     marks - working 'done' blocked
     next_claude "$win_a" "$win_c"
