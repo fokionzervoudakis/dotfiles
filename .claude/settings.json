@@ -52,7 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -z \"$TMUX_PANE\" ] || tmux set -w -t \"$TMUX_PANE\" @claude done"
+            "command": "[ -z \"$TMUX_PANE\" ] || tmux if -F -t \"$TMUX_PANE\" '#{&&:#{window_active},#{session_attached}}' \"set -wu -t $TMUX_PANE @claude\" \"set -w -t $TMUX_PANE @claude done\""
           }
         ]
       }
@@ -62,7 +62,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -z \"$TMUX_PANE\" ] || tmux set -w -t \"$TMUX_PANE\" @claude error"
+            "command": "[ -z \"$TMUX_PANE\" ] || tmux if -F -t \"$TMUX_PANE\" '#{&&:#{window_active},#{session_attached}}' \"set -wu -t $TMUX_PANE @claude\" \"set -w -t $TMUX_PANE @claude error\""
           }
         ]
       }

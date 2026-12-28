@@ -139,6 +139,29 @@ new_pane() {
     done
 }
 
+# Claude finishes in window a, which is on screen, in c, which is not, and in d,
+# which is in a session nobody is attached to. A control-mode client (-C) counts
+# as attached without a terminal, and tmux runs the script before detaching it.
+@test "a turn that ends marks its window unless it is on screen" {
+    local event cmd state w
+    mkfifo "$tmp/stdin"
+    exec 4<>"$tmp/stdin" # an input that never ends, or the client would leave early
+    for event in Stop StopFailure; do
+        marks working - working working
+        cmd=$(jq -r ".hooks.${event}[]?.hooks[].command" .claude/settings.json)
+        for w in "$win_a" "$win_c" "$win_d"; do
+            printf "export TMUX='%s' TMUX_PANE='%s'\n%s\n" "$tmux_env" "$(t display-message -p -t "$w" '#{pane_id}')" "$cmd"
+        done >"$tmp/finish"
+        env -u TMUX tmux -L dotfiles-test-scripts -C attach -t s1 \; run-shell "sh '$tmp/finish'" \; detach-client <&4 >/dev/null 3>&-
+        state='done'
+        [ "$event" = Stop ] || state=error
+        same "$(t show-options -wqv -t "$win_a" @claude)" ''
+        same "$(t show-options -wqv -t "$win_c" @claude)" "$state"
+        same "$(t show-options -wqv -t "$win_d" @claude)" "$state"
+    done
+    exec 4>&-
+}
+
 @test "next-claude skips a working window" {
     marks - working 'done' blocked
     next_claude "$win_a" "$win_c"
