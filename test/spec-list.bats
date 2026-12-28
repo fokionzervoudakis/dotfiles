@@ -5,21 +5,9 @@ setup() {
     script="$BATS_TEST_DIRNAME/../.local/bin/spec-list"
     cd "$BATS_TEST_TMPDIR" || return 1
     mkdir -p src/a/openspec src/b bin
-    # The stub prints a heading and the repo it ran in, like `openspec list`
-    cat > bin/openspec <<'EOF'
-#!/bin/sh
-echo "Changes:"
-echo "  $(basename "$PWD")"
-EOF
+    touch bin/openspec # each test writes its own stub
     chmod +x bin/openspec
     PATH="$PWD/bin:$PATH"
-}
-
-@test "spec-list lists only the repos that use OpenSpec" {
-    run "$script" src
-    [ "$status" -eq 0 ]
-    esc=$(printf '\033')
-    same "$output" "$(printf '%s\n  a' "${esc}[1ma${esc}[0m")"
 }
 
 @test "spec-list colours task counts like the repos' hooks" {

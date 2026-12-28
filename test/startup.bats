@@ -2,8 +2,9 @@ load helpers
 
 # A throwaway server on its own socket, which exits once the file is read; a bad
 # line in .tmux.conf otherwise shows only as a brief message when a client attaches
+# tmux exits 0 after a misspelled option or a bad value, so look at what it prints
 @test "tmux loads .tmux.conf without errors" {
-    tmux -L dotfiles-test -f /dev/null start-server \; source-file .tmux.conf
+    quiet tmux -L dotfiles-test -f /dev/null start-server \; source-file .tmux.conf
 }
 
 # A key bound to a script that was renamed, deleted, or is no longer executable

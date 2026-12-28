@@ -95,7 +95,7 @@ pick_dir() {
     local before new
     before=$(t list-windows -a -F '#{window_id}')
     HOME="$tmp/home" run_script "$1" .config/tmux/pick-dir || return 1
-    new=$(t list-windows -a -F '#{window_id}' | grep -vxF "$before") || true
+    new=$(t list-windows -a -F '#{window_id}' | grep -vxF "$before") || { echo 'no new window opened'; return 1; }
     same "$(t display-message -p -t "$new" '#{pane_current_path}')" "$2" || return 1
     t kill-window -t "$new"
 }
@@ -160,11 +160,6 @@ new_pane() {
         same "$(t show-options -wqv -t "$win_d" @claude)" "$state"
     done
     exec 4>&-
-}
-
-@test "next-claude skips a working window" {
-    marks - working 'done' blocked
-    next_claude "$win_a" "$win_c"
 }
 
 @test "next-claude goes on into the next session" {

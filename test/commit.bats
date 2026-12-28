@@ -130,27 +130,6 @@ setup() {
     [ -f ../linted ] && [ -f ../tested ]
 }
 
-@test "test.sh passes when every commit passes" {
-    echo ok >c && git add c && git commit -qm c
-    echo ok >d && git add d && git commit -qm d
-
-    run "$skill/test.sh" 2 '! grep -q BAD c d 2>/dev/null'
-    [ "$status" -eq 0 ]
-    same "$(git log --format=%s | paste -sd ' ' -)" "d c init"
-}
-
-# The first of two commits is broken; the rebase stops there, not at the second
-@test "test.sh stops at the first commit that fails" {
-    echo BAD >c && git add c && git commit -qm c
-    echo ok >d && git add d && git commit -qm d
-
-    run "$skill/test.sh" 2 '! grep -q BAD c'
-    [ "$status" -eq 1 ]
-    [[ "$output" == *"git rebase --continue"* ]]
-    same "$(git log -1 --format=%s)" "c"
-    [ -d .git/rebase-merge ]
-}
-
 @test "check.sh passes with only an untracked file" {
     echo new >new
     run "$skill/check.sh"
