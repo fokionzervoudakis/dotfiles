@@ -11,7 +11,6 @@ brew "zsh-autosuggestions"      # dotfiles
 brew "zsh-syntax-highlighting"  # dotfiles
 brew "fzf"                      # dotfiles, notes
 brew "fzf-tab"                  # dotfiles
-brew "bat"                      # dotfiles
 brew "eza"                      # dotfiles
 brew "cloc"                     # dotfiles
 
