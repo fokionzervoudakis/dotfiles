@@ -79,3 +79,11 @@ EOF
     HOME=$BATS_TEST_TMPDIR run zsh -fc "$section"
     same "$output" sourced
 }
+
+# Claude's shell has no terminal, where eza lists nothing; ll shows that the
+# aliases were read
+@test "ls is not aliased without a terminal" {
+    run zsh -fc "$(sed -n '/^# Aliases/,/^# Functions/p' .zshrc)
+alias ll ls" </dev/null
+    same "$output" "ll='eza -lh --icons --git'"
+}

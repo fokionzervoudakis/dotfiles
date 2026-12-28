@@ -53,7 +53,6 @@ alias back=backup_run
 alias dback=backup_dry_run
 
 alias c=clear
-alias cat=bat
 alias cl=claude
 alias clr='claude --resume'
 
@@ -64,7 +63,11 @@ alias g=git
 # zsh's history shows only the last 16 entries; start from event 1 for all of them
 alias h='history 1'
 
-alias ls='eza --icons=auto'
+# Claude copies the aliases into a shell with no terminal, where eza lists
+# nothing, so it gets the real ls
+if [[ -t 0 ]]; then
+    alias ls='eza --icons=auto'
+fi
 alias ll='eza -lh --icons --git'
 alias lla='ll -a'
 alias llt='eza --tree --icons -a --ignore-glob=.git --level=2'
