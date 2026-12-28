@@ -24,9 +24,9 @@ Write only to `memory.md` beside improve's real `SKILL.md`, not its symlink.
 Lesson:
 
 ```
-<number>. When <X>, <do Y>. | <all repos|repo name> | <IDs>
+<number>. When <X>, <do Y>. | <repo>/<ID>, <repo>/<ID>
    - Pitched: <one item's logged title, copied as is>
    - Verdict: <accepted|rejected> - <the logged reason, copied as is>
 ```
 
-Use plain ASCII. Put commands in backticks.
+List IDs in alphabetical order. Use plain ASCII. Put commands in backticks.
