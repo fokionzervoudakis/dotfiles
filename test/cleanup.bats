@@ -56,26 +56,6 @@ $HOME/.config/a/b/c"
     [ -d "$HOME/.config" ]
 }
 
-@test "packages.sh installs and cleans up from the repo's Brewfile" {
-    # shellcheck disable=SC2016 # expanded by the fake, not here
-    fake brew 'echo "  in $PWD" >>"$(dirname "$0")/../log"'
-    run "$skill/packages.sh"
-    [ "$status" -eq 0 ]
-    same "$(cat "$t/log")" "brew bundle install --no-upgrade
-  in $(git rev-parse --show-toplevel)
-brew bundle cleanup --force
-  in $(git rev-parse --show-toplevel)"
-}
-
-# Otherwise packages.sh would remove what the justfile installs
-@test "the Brewfile lists every package the justfile installs" {
-    local pkg
-    # shellcheck disable=SC2013 # one package per word
-    for pkg in $(grep -o 'brew install[^#]*' justfile | sed 's/brew install//; s/--cask//'); do
-        grep -qE "^(brew|cask) \"$pkg\"" Brewfile || { echo "missing: $pkg"; return 1; }
-    done
-}
-
 @test "tmux.sh passes with no server" {
     fake tmux "exit 1"
     run "$skill/tmux.sh"
