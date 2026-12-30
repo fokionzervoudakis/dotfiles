@@ -31,6 +31,9 @@ Write only to `docs/ideas.md`.
     ```
 
     **With the fix**
+
+    <the fix in one plain line>
+
     ```
     <example>
     ```
