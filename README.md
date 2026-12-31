@@ -14,11 +14,12 @@ To install on macOS:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install just
 git clone git@github.com:zerdaks/dotfiles.git
 cd dotfiles/
 just install
-exec zsh
+exec zsh -l
 ```
 
 Rerun `just stow` after adding a new file to the repo. Stow links files
