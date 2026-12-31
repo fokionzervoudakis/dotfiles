@@ -1,6 +1,10 @@
 # README
 
-This is the repository for my dotfiles. To install on macOS:
+This is the repository for my dotfiles.
+
+The coding agent skills, and the feedback loop behind them, are in [.claude/skills](.claude/skills).
+
+To install on macOS:
 
 ## Configure GitHub
 
