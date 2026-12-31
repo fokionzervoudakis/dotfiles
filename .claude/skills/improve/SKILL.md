@@ -51,7 +51,8 @@ Write only to `docs/ideas.md`.
 Log line:
 
 ```
-- <ID> | <date> | <fix|change> | <proposed|accepted|rejected> | <title> - <description> | <reason> | Lessons: <numbers>
+- <ID> | <date> | <fix|change> | <proposed|accepted|rejected> | <title> - <description> | <reason> | Lessons: <name> - <what it changed>; ...
 ```
 
+List only lessons that changed the pitch, or `none`.
 Use plain ASCII. Put commands in backticks.
