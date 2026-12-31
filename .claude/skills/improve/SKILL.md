@@ -46,6 +46,7 @@ Write only to `docs/ideas.md`.
 15. If the fix changes, now or during the build, log `Changed: <what and why>` as the reason.
     Leave out implementation details.
     Keep the rest of the entry as pitched.
+    Never log a new entry from the discussion.
 
 Log line:
 
