@@ -55,4 +55,5 @@ Log line:
 ```
 
 List only lessons that changed the pitch, or `none`.
+Say what each one changed, even if older entries don't.
 Use plain ASCII. Put commands in backticks.
